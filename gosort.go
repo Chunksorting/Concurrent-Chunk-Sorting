@@ -3,11 +3,13 @@
 
 package main
 
+import "math"
+
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
-	StudentName    = "Name"
-	StudentSurname = "Surname"
-	StudentID      = "StudentID"
+	StudentName    = "Fabian"
+	StudentSurname = "Dehnbostel"
+	StudentID      = "260AIM015"
 )
 
 // Do not import "sort" or "slices" in this file. Sorting of chunks is done by
@@ -16,21 +18,71 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	// TODO
-	return 0
+	func ChunkCount(n int) int {
+    if n <= 16 {
+        return 4
+    }
+
+    return int(math.Ceil(math.Sqrt(float64(n))))
 }
+	
 
 // SplitChunks splits nums into exactly k chunks, keeping the original order.
 // Chunk sizes differ by at most 1, and the larger chunks come first.  (grade 5)
 func SplitChunks(nums []int, k int) [][]int {
-	// TODO
-	return nil
+	
+	if k <= 0 {
+		return nil
+	}
+
+	basis := len(nums) / k
+	rest := make([][] int, k)
+
+	start := 0
+
+	for i:= 0; i< k; i++{
+
+		size := basis
+
+		if i< rest{
+
+			size++
+		}
+
+		chunks[i] = make([]int, size)
+
+		kopie(chunks[i], nums[start:start+size])
+
+		start += size
+	}
+	return chunks
 }
 
 // MergeTwo merges two sorted slices into one new sorted slice.        (grade 6)
 func MergeTwo(a, b []int) []int {
-	// TODO
-	return nil
+	
+	merged := make ([]int, 0, len(a)+len(b))
+
+	i := 0
+	j:= 0
+
+	for i < len(a) && j < len(b) {
+
+		if a[i] <= b[j] {
+
+			merged = append(merged, a[i])
+			i++
+		} else{
+
+			merged = append(merged, b[j])
+			j++
+		}
+	}
+
+	merged = append(merged, a[i:]...)
+	merged = append(merged, b[j:]...)
+
+	return merged
 }
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
