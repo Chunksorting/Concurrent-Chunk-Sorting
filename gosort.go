@@ -1,9 +1,16 @@
-// Name Surname StudentID
+// Fabian Dehnbostel 260AIM015
 // Resources used: <every AI tool, website and book you used; details in comments where you used them>
 
 package main
 
-import "math"
+import(
+	"math"
+	"sync"
+	"strconv"
+    "strings"
+	"fmt"
+    
+) 
 
 // Fill in your details: plain ASCII, no spaces (for example "Anna", "Berzina", "221RDB123").
 const (
@@ -18,7 +25,7 @@ const (
 // ChunkCount returns how many chunks n numbers are split into:
 // ceil(sqrt(n)), but never fewer than 4.                              (grade 4)
 func ChunkCount(n int) int {
-	func ChunkCount(n int) int {
+	
     if n <= 16 {
         return 4
     }
@@ -36,7 +43,9 @@ func SplitChunks(nums []int, k int) [][]int {
 	}
 
 	basis := len(nums) / k
-	rest := make([][] int, k)
+	rest := len(nums) % k
+
+	chunks := make([][]int, k)
 
 	start := 0
 
@@ -50,8 +59,8 @@ func SplitChunks(nums []int, k int) [][]int {
 		}
 
 		chunks[i] = make([]int, size)
-
-		kopie(chunks[i], nums[start:start+size])
+		
+		copy(chunks[i], nums[start:start+size])
 
 		start += size
 	}
@@ -87,27 +96,81 @@ func MergeTwo(a, b []int) []int {
 
 // MergeAll merges any number of sorted chunks into one sorted slice.  (grade 7)
 func MergeAll(chunks [][]int) []int {
-	// TODO
-	return nil
+	
+
+	results := []int{}
+
+	for _, chunk := range chunks{
+
+		results = MergeTwo(results, chunk)
+	}
+	return results
 }
 
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
-	// TODO
+	var wg sync.WaitGroup
+
+	for _, chunk := range chunks {
+
+		wg.Add(1)
+
+		go func(c []int) {
+
+			defer wg.Done()
+			sortFn(c)
+			
+		}(chunk)
+	}
+
+	wg.Wait()
 }
 
 // ConcurrentSort returns a new sorted slice with the numbers from nums,
 // using ChunkCount, SplitChunks, SortChunks (with SortChunk) and MergeAll.
 // nums itself must not change.                                        (grade 9)
 func ConcurrentSort(nums []int) []int {
-	// TODO
-	return nil
+	
+	if len(nums) == 0 {
+		return [] int{}
+	}
+
+	k:= ChunkCount(len(nums))
+	chunks := SplitChunks(nums,k)
+
+	SortChunks(chunks, SortChunk)
+
+
+	return MergeAll(chunks)
 }
 
 // ParseNumbers reads one integer per line from text. Blank lines are
 // skipped. An invalid line returns an error that names its line number. (grade 10)
 func ParseNumbers(text string) ([]int, error) {
-	// TODO
-	return nil, nil
+	
+	lines := strings.Split(text, "\n")
+	
+	numbers := []int{}
+
+	for i, line:= range lines{
+
+		line = strings.TrimSpace(line)
+
+		if line == ""{
+			continue
+		}
+
+
+		number, err := strconv.Atoi(line)
+		if err != nil{
+			return nil, fmt.Errorf("invalid number on line %d: %w", i+1, err)
+
+		}
+		
+
+		numbers = append(numbers, number)
+	}
+
+	return numbers, nil
 }
