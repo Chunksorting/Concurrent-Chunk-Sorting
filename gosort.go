@@ -1,5 +1,5 @@
 // Fabian Dehnbostel 260AIM015
-// Resources used: <every AI tool, website and book you used; details in comments where you used them>
+// Resources used: GO Website https://go.dev/ YouTube https://www.youtube.com/watch?v=SOLcD9oHVfY
 
 package main
 
@@ -110,6 +110,8 @@ func MergeAll(chunks [][]int) []int {
 // SortChunks calls sortFn on every chunk, each in its own goroutine,
 // and returns only after all of them have finished.                   (grade 8)
 func SortChunks(chunks [][]int, sortFn func([]int)) {
+
+	// I watched the YouTube video here. https://www.youtube.com/watch?v=SOLcD9oHVfY 
 	var wg sync.WaitGroup
 
 	for _, chunk := range chunks {
